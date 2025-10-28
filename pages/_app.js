@@ -10,17 +10,12 @@ export default function MyApp({ Component, pageProps }) {
 
   useEffect(() => {
     // TODO(1): Initialize user and subscribe to auth state changes
-    supabase.auth.getUser().then(({ data }) => setUser(data?.user ?? null)) // ANSWER(1a)
-    const { data: sub } = supabase.auth.onAuthStateChange((_evt, session) => {
-      setUser(session?.user ?? null) // ANSWER(1b)
-    })
-    return () => sub?.subscription?.unsubscribe?.() // ANSWER(1c)
+   
   }, [])
 
   async function handleSignOut() {
     // TODO(2): Sign the user out and send them to /signin
-    await supabase.auth.signOut() // ANSWER(2a)
-    router.replace('/signin')     // ANSWER(2b)
+
   }
 
   return (

@@ -16,15 +16,9 @@ export default function Register() {
     if (!email || !password) return setMessage('Email and password required')
     setLoading(true)
     // TODO(5): Sign up with email/password; if session exists redirect to /dashboard, else ask to confirm
-    const { data, error } = await supabase.auth.signUp({ email, password }) // ANSWER(5a)
-    if (error) setMessage(error.message)
-    else {
-      if (data.session) {
-        router.replace('/dashboard') // ANSWER(5b)
-      } else {
-        setMessage('Check your email to confirm, then sign in.') // ANSWER(5c)
-      }
-    }
+   
+
+    
     setLoading(false)
   }
 
